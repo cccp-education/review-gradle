@@ -4,6 +4,7 @@
 | 000 | 2026-06-01 | bootstrap | RVW-0 — Bootstrap | ✅ TERMINÉ
 | 001 | 2026-07-03 | dev | Plugin stub créé CNV-6 natif — 4 convention plugins education.cccp.build.* v0.0.1 appliquées dès la création, compileKotlin SUCCESS | ✅ TERMINÉ
 | 002 | 2026-11-14 | publication | CNV-17 — JitPack canal unique (shim conventions `0.0.17`, SNAPSHOT non releaseable) | ✅ TERMINÉ
+| 004 | 2026-11-15 | build | GBL-014-5 / GBL-014-4 — settings conditionnels `-Pchannel` + shim conventions `0.0.19` (aucun code) | ✅ TERMINÉ
 |===
 
 == Session 002 — CNV-17 : JitPack canal unique — 2026-11-14
@@ -23,3 +24,12 @@ Aucune publication JitPack (0.0.1-SNAPSHOT, non releaseable) ; settings shim uni
 Alignement EAGER : JitPack canal unique ; Maven Central/Sonatype et
 Gradle Plugin Portal **retirés**. Aucun code, aucun test, aucune
 publication. Rapport `.agents/sessions/003-eager-publication-jitpack-only.adoc`.
+
+== Session 004 — GBL-014-5 / GBL-014-4 : settings conditionnels — 2026-11-15
+
+`settings.gradle.kts` (racine + sous-build) conditionnels `-Pchannel` (défaut
+`jitpack` ; JitPack repo + shim seulement en `jitpack`) ; shim conventions
+`0.0.19`. `verifyChannel` absente à ce tag (généralisée à toutes les
+conventions en `0.0.20`). Aucune CI, aucun test, aucune publication. `RVW-2`
+reporté en session 005. Rapport
+`.agents/sessions/004-gbl-014-5-channel-conditional-settings.adoc`.

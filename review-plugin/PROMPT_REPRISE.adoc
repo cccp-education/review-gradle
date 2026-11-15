@@ -1,40 +1,37 @@
-= PROMPT_REPRISE — review-gradle (Baltimore)
-:session: 003
+= PROMPT_REPRISE — review-gradle (Baltimore) — Session 004 (close) — GBL-014-5 / GBL-014-4
+:session: 004
+:date: 2026-11-15
+:etat: TERMINÉE
+:epic_actif: GBL-014 (canal dual) — rollout settings + shim
+:epic_suivant: RVW-2 (reviewPr) — session 005
 
-== Mission en cours
+== Session 004 terminée — canal conditionnel
 
-Session 003 — reviewPr (EPIC RVW-2) : analyse IA du diff + rapport structuré.
+* `settings.gradle.kts` (racine **et** `review-plugin/`) : repository JitPack et
+  shim `useModule` (`education.cccp.build.*`) déclarés **seulement** si
+  `-Pchannel=jitpack` (défaut) ; `dependencyResolutionManagement` JitPack idem.
+* Shim conventions repointé `0.0.19` (racine + sous-build). `verifyChannel`
+  n'existe qu'à partir de `0.0.20` (enregistrée par toutes les conventions) :
+  alignement vérifié par lecture des settings.
+* Aucun code Kotlin, aucun test, aucune publication, aucun secret.
+* Rapport : `.agents/sessions/004-gbl-014-5-channel-conditional-settings.adoc`.
 
-== Contexte
-
-* Session 000 (2026-06-01) : bootstrap gouvernance (RVW-0 ✅).
-* Session 001 (2026-07-03) : plugin stub CNV-6 natif (RVW-1 ✅).
-* Session 002 (2026-11-14) : **CNV-17 JitPack canal unique** — shim conventions
-  repointé `0.0.17` (N0 `workspace-bom 0.0.136`). Aucune publication
-  (`0.0.1-SNAPSHOT`), pas de CI. Rapport
-  `.agents/sessions/002-cnv-17-jitpack-channel.adoc`.
-
-== État actuel (post-session 002)
+== État actuel
 
 - Plugin stub : `review-plugin/` avec 4 conventions CNV-6 natif
-- Classes stub : ReviewPlugin.kt, ReviewExtension.kt, ReviewTask.kt
-- Version `0.0.1-SNAPSHOT` — **non releaseable** en l'état (règle CNV-17 D2 :
-  version = tag)
+- Classes stub : `ReviewPlugin.kt`, `ReviewExtension.kt`, `ReviewTask.kt`
+- Version `0.0.1-SNAPSHOT` — **non releaseable** (règle D2 : version = tag)
 - EPIC RVW-1 ✅ TERMINÉ
 
-== Objectifs session 003
+== Prochaine mission (session 005) — RVW-2 reviewPr
 
 - Implémenter `reviewPr` — analyse IA du diff GitHub + rapport structuré
-- Définir ReviewExtension (config : seuils, règles, modèle LLM)
-- Implémenter ReviewTask (récupération diff, appel LLM, génération rapport)
-
-== Prochaine session après 003
-
-Session 004 — reviewScore + reviewGate (EPIC RVW-3).
+- Définir `ReviewExtension` (seuils, règles, modèle LLM)
+- Implémenter `ReviewTask` (récupération diff, appel LLM, génération rapport)
 
 == Règles
 
 1. COMMITS/GIT — AUTORISÉS (décision pilote 2026-11-11)
-2. ZERO secret en dur (GITHUB_TOKEN env var)
-3. REVIEW IA ASSISTE, NE REMPLACE PAS HUMAIN
-4. Local = Build, Tests = CI ; publication = JitPack (canal unique)
+2. ZERO secret en dur (`GITHUB_TOKEN` en variable d'environnement)
+3. La review IA **assiste**, ne remplace pas l'humain
+4. Local = Build, Tests = CI ; publication = canal `-Pchannel` (défaut `jitpack`)
