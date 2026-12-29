@@ -8,3 +8,9 @@
 
 * Settings plugin `education.cccp.build.workspace` `0.0.57` + catalogue `0.0.268` ; plugins conventions sans version ; `ReviewTask` `@DisableCachingByDefault`.
 * Local = Build : `compileKotlin` + `validatePlugins` VERTS. Rapport `review-gradle/review-plugin/.agents/sessions/007-cnv-21-5-conventions-0-0-57.adoc`.
+
+== Session 008 — 2026-12-29 — CNV-21-4 (convention `quality`)
+
+* `id("education.cccp.build.quality")` (conventions 0.0.57) : warnings-as-errors, explicit API strict, ABI, locking.
+* 11 erreurs explicit API corrigées (`public` + types explicites) ; `api/review-plugin.api`, `gradle.lockfile`, `settings-gradle.lockfile` commités.
+* Local = Build : `compileKotlin` + `checkKotlinAbi` + `validatePlugins` VERTS. Rapport `review-gradle/review-plugin/.agents/sessions/008-cnv-21-4-quality-adoption.adoc`.

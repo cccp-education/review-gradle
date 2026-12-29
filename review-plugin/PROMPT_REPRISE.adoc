@@ -1,42 +1,46 @@
-= PROMPT_REPRISE — review-gradle (Baltimore) — Session 007 (close) — CNV-21-5
-:session: 7
+= PROMPT_REPRISE — review-gradle (Baltimore) — Session 008 (close) — CNV-21-4
+:session: 8
 :date: 2026-12-29
-:etat: Conventions 0.0.57 + settings plugin `build.workspace` alignés. TERMINÉE
-:epic_actif: CNV-21-5 (conventions over configuration — vague 2)
-:epic_suivant: RVW-2 (reviewPr) — session 008
+:etat: Convention `quality` adoptée (explicit API, ABI, locking). TERMINÉE
+:epic_actif: CNV-21-4 (convention qualité figée — conventions 0.0.57)
+:epic_suivant: RVW-2 (reviewPr) — session 009
 
-== Session 007 terminée — CNV-21-5
+== Session 008 terminée — CNV-21-4
 
-* `review-plugin/settings.gradle.kts` migré sur le settings plugin
-  `education.cccp.build.workspace` `0.0.57` : bootstrap `pluginManagement`,
-  plugins `foojay 1.0.0` + `nmcp.settings 1.5.0` + `workspace 0.0.57`, bloc
-  `nmcpSettings` tolérant conservé, `workspaceConventions { catalogVersion =
-  "0.0.268"; jitpackCatalogVersion = "0.0.136"; jitpackConventionsVersion =
-  "0.0.19"; projectName = "review-plugin" }`.
-* Supprimés : canal `-Pchannel`, dépôts DRM, shim `useModule`, `rootProject.name`.
-* `review-plugin/build.gradle.kts` : plugins conventions `education.cccp.build.*`
-  sans version (classpath settings) ; `libs.plugins.review` et version dérivée
-  conservés.
-* `ReviewTask` : `@DisableCachingByDefault` (requis par `validatePlugins`).
-* Local = Build : `compileKotlin` + `validatePlugins` VERTS (`compileTestKotlin`
-  et `compileFunctionalTestKotlin` NO-SOURCE ; `ktlintCheck` absent — lint non
-  appliqué). Aucun test local, aucune publication, aucun tag, aucun bump.
-* Aucun workflow `.github/workflows/{test,ci}.yml` : pas de CI manuelle.
+* `review-plugin/build.gradle.kts` : ajout `id("education.cccp.build.quality")`
+  (conventions `0.0.57`, sans version via classpath settings) —
+  `allWarningsAsErrors`, explicit API strict, `abiValidation()`,
+  `dependencyLocking.lockAllConfigurations()`. Aucun autre changement.
+* Explicit API strict : 11 erreurs corrigées dans `src/main/kotlin` —
+  `public` + types explicites (`Property<…>`) sur `ReviewExtension`,
+  `ReviewPlugin`, `ReviewTask` ; comportement identique.
+* `api/review-plugin.api` généré (`updateKotlinAbi`) et commité.
+* `gradle.lockfile` (113 entrées) + `settings-gradle.lockfile` (catalogue `ws`
+  `0.0.268`) générés (`dependencies --write-locks`) et commités.
+* Local = Build : `compileKotlin` + `validatePlugins` + `checkKotlinAbi` VERTS
+  (`compileTestKotlin` / `compileFunctionalTestKotlin` `NO-SOURCE` ;
+  `ktlintCheck` absent — lint non appliqué). Aucun test local, aucune
+  publication, aucun tag, aucun bump.
+* Aucun workflow `.github/workflows` : pas de CI manuelle.
 * Surface consommateur modifiée ? **non**.
-* Rapport : `.agents/sessions/007-cnv-21-5-conventions-0-0-57.adoc`.
+* Rapport : `.agents/sessions/008-cnv-21-4-quality-adoption.adoc`.
 
 == État actuel
 
-- Plugin stub : `review-plugin/` avec 4 conventions (classpath settings 0.0.57)
+- Plugin stub : `review-plugin/` avec 5 conventions (classpath settings 0.0.57)
 - Classes stub : `ReviewPlugin.kt`, `ReviewExtension.kt`, `ReviewTask.kt`
+- ABI figé : `review-plugin/api/review-plugin.api` ; verrous : `gradle.lockfile`,
+  `settings-gradle.lockfile`
 - Version `0.0.1-SNAPSHOT` — **non releaseable** (règle D2 : version = tag)
-- EPIC RVW-1 ✅ TERMINÉ ; CNV-21-5 ✅ TERMINÉ
+- EPIC RVW-1 ✅ TERMINÉ ; CNV-21-5 ✅ TERMINÉ ; CNV-21-4 ✅ TERMINÉ
 
-== Prochaine mission (session 008) — RVW-2 reviewPr
+== Prochaine mission (session 009) — RVW-2 reviewPr
 
 - Implémenter `reviewPr` — analyse IA du diff GitHub + rapport structuré
 - Définir `ReviewExtension` (seuils, règles, modèle LLM)
 - Implémenter `ReviewTask` (récupération diff, appel LLM, génération rapport)
+- Respecter explicit API strict, warnings-as-errors, et mettre à jour l'ABI
+  (`updateKotlinAbi`) à chaque évolution de la surface publique.
 
 == Règles
 

@@ -6,6 +6,7 @@
 | 001 | 2026-07-03 | dev | Plugin stub créé CNV-6 natif — 4 convention plugins education.cccp.build.* v0.0.1 appliquées dès la création, compileKotlin SUCCESS | ✅ TERMINÉ
 | 002 | 2026-11-14 | publication | CNV-17 — JitPack canal unique (shim conventions `0.0.17`, SNAPSHOT non releaseable) | ✅ TERMINÉ
 | 004 | 2026-11-15 | build | GBL-014-5 / GBL-014-4 — settings conditionnels `-Pchannel` + shim conventions `0.0.19` (aucun code) | ✅ TERMINÉ
+| 008 | 2026-12-29 | build | CNV-21-4 — convention `quality` (explicit API, ABI, locking) | ✅ TERMINÉ
 |===
 
 == Session 002 — CNV-17 : JitPack canal unique — 2026-11-14
@@ -68,3 +69,13 @@ settings), `libs.plugins.review` et version dérivée conservés. `ReviewTask` :
 `compileKotlin` + `validatePlugins` VERTS ; aucun test local, aucune publication.
 Aucun workflow CI dans le dépôt. Surface consommateur modifiée ? non. Rapport
 `.agents/sessions/007-cnv-21-5-conventions-0-0-57.adoc`.
+
+== Session 008 — CNV-21-4 : convention `quality` — 2026-12-29
+
+Convention `education.cccp.build.quality` (0.0.57) appliquée :
+`allWarningsAsErrors`, explicit API strict, ABI (`api/review-plugin.api`),
+dependency locking (`gradle.lockfile` + `settings-gradle.lockfile`). 11 erreurs
+explicit API corrigées (`public` + types explicites) dans `src/main/kotlin`.
+Local = Build : `compileKotlin` + `checkKotlinAbi` + `validatePlugins` VERTS ;
+aucun test local, aucune publication, aucun workflow CI. Surface consommateur
+modifiée ? non. Rapport `.agents/sessions/008-cnv-21-4-quality-adoption.adoc`.

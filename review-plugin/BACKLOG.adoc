@@ -95,6 +95,16 @@ CI n/a. Rapport `.agents/sessions/002-cnv-17-jitpack-channel.adoc`.
 session 005. Rapport
 `.agents/sessions/004-gbl-014-5-channel-conditional-settings.adoc`.
 
+== ✅ CNV-21-4 — Adoption convention `quality` (TERMINÉ, session 008)
+
+* Cadré : `.agents/CADRAGE_CNV_21_4_QUALITY.adoc`.
+* Livré (S-008) : `id("education.cccp.build.quality")` (conventions 0.0.57) —
+  `allWarningsAsErrors`, explicit API strict, ABI (`api/review-plugin.api`),
+  dependency locking (`gradle.lockfile` + `settings-gradle.lockfile`).
+  11 erreurs explicit API corrigées (`public` + types explicites) ;
+  `compileKotlin` + `checkKotlinAbi` + `validatePlugins` VERTS.
+* Priorité : P1 (vague qualité CNV-21-4 après `build.workspace` S-007).
+
 == ✅ CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` (TERMINÉ, session 007)
 
 * Cadré : `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`.

@@ -3,7 +3,7 @@ package review
 import org.gradle.api.Plugin
 import org.gradle.api.Project
 
-class ReviewPlugin : Plugin<Project> {
+public class ReviewPlugin : Plugin<Project> {
     override fun apply(project: Project) {
         val extension = project.extensions.create("review", ReviewExtension::class.java)
         project.tasks.register("reviewPr", ReviewTask::class.java) {

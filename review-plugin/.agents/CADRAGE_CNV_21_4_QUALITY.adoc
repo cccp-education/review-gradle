@@ -1,0 +1,64 @@
+= Cadrage CNV-21-4 — Adoption convention `quality` (explicit API, ABI, locking)
+:date: 2026-12-29
+:statut: ✅ TERMINÉ (S-008)
+:epic: CNV-21-4 (conventions over configuration — qualité figée)
+:borough: review-gradle
+:plugin: review-plugin
+:conventions: 0.0.57 (catalogue workspace 0.0.268)
+
+== Contexte
+
+Le borough `review-gradle` a migré en session 007 vers le settings plugin
+`education.cccp.build.workspace` `0.0.57` (catalogue workspace `0.0.268`,
+cadrage `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`). Il reste
+à adopter la convention figée `education.cccp.build.quality` livrée par la même
+release `conventions 0.0.57`, conformément au patron pilote établi
+(`document-gradle`, `bureau-gradle`).
+
+== Objectif
+
+. Déclarer `id("education.cccp.build.quality")` dans le `plugins {}` de
+  `review-plugin/build.gradle.kts` (sans version, classpath settings 0.0.57) —
+  aucun autre changement du build sauf nécessité stricte (warnings, ABI, locks).
+. La convention applique, sans knob par build :
+  * `allWarningsAsErrors = true` sur toutes les compilations Kotlin ;
+  * `-Xexplicit-api=strict` sur `compileKotlin` (surface publiée `main`) ;
+  * `kotlin.abiValidation()` (validation ABI + dump `api/`) ;
+  * `dependencyLocking.lockAllConfigurations()`.
+. Corriger en `src/main/kotlin` les déclarations publiques sans visibilité
+  explicite (`public`) ni type de retour explicite (propriétés publiques
+  typées explicitement) — comportement identique.
+. Corriger les warnings de compilation des sources présentes (`main` ; les
+  source sets `test`/`functionalTest` n'existent pas dans ce borough : à
+  vérifier avant de sauter la tâche).
+. Générer et commiter le dump ABI (`api/review-plugin.api`) via
+  `./gradlew updateKotlinAbi`.
+. Générer et commiter les verrous (`gradle.lockfile` + `settings-gradle.lockfile`)
+  via `./gradlew dependencies --write-locks` (et `help --write-locks` si un
+  seul fichier apparaît).
+
+== Vérifications locales (Local = Build, AUCUN test local)
+
+* `./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin`
+  (source sets absents = `NO-SOURCE`) — VERT.
+* `./gradlew validatePlugins`, `./gradlew checkKotlinAbi` — VERTS.
+* `ktlintCheck` uniquement si la convention lint est appliquée (elle ne l'est
+  pas dans ce borough — sans objet).
+* Aucun `test`/`check`/`build` local, aucune publication, aucun tag, aucun bump.
+
+== Pièges
+
+* Explicit API strict : `ReviewPlugin`, `ReviewExtension` (classe `abstract` avec
+  constructeur `@Inject`), `ReviewTask` (`abstract val extension:
+  Property<ReviewExtension>`) — ajouter `public` et types explicites sans
+  changer la surface sémantique.
+* `allWarningsAsErrors` s'applique à toutes les compilations Kotlin présentes.
+* Le dépôt n'a pas de workflow `.github/workflows` : aucune CI manuelle.
+
+== Critères d'acceptation
+
+* `compileKotlin` + `validatePlugins` + `checkKotlinAbi` VERTS ;
+* `api/review-plugin.api` + `gradle.lockfile` + `settings-gradle.lockfile`
+  présents et commités ;
+* clôture session 008 (8 étapes), backlog synchronisé, surface consommateur
+  non modifiée, aucun bump/publication/tag.

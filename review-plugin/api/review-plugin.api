@@ -1,0 +1,19 @@
+public abstract class review/ReviewExtension {
+	public fun <init> (Lorg/gradle/api/model/ObjectFactory;)V
+	public final fun getLlmModel ()Lorg/gradle/api/provider/Property;
+	public final fun getPrNumber ()Lorg/gradle/api/provider/Property;
+	public final fun getRepo ()Lorg/gradle/api/provider/Property;
+}
+
+public final class review/ReviewPlugin : org/gradle/api/Plugin {
+	public fun <init> ()V
+	public synthetic fun apply (Ljava/lang/Object;)V
+	public fun apply (Lorg/gradle/api/Project;)V
+}
+
+public abstract class review/ReviewTask : org/gradle/api/DefaultTask {
+	public fun <init> ()V
+	public abstract fun getExtension ()Lorg/gradle/api/provider/Property;
+	public final fun reviewPr ()V
+}
+

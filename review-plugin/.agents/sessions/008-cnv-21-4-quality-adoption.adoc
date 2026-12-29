@@ -1,0 +1,84 @@
+= Session 008 — CNV-21-4 : adoption convention `quality` (explicit API, ABI, locking)
+:session: 008
+:date: 2026-12-29
+:type: build / adoption convention (CNV-21-4)
+:statut: TERMINÉE
+
+== Mission
+
+Adopter la convention figée `education.cccp.build.quality` (conventions `0.0.57`,
+catalogue workspace `0.0.268`) dans `review-plugin/build.gradle.kts`, selon le
+patron pilote (`document-gradle`, `bureau-gradle`). Cadrage :
+`.agents/CADRAGE_CNV_21_4_QUALITY.adoc`.
+
+== Changements
+
+[cols="2,3", options="header"]
+|===
+| Fichier | Changement
+| `review-plugin/build.gradle.kts`
+| Ajout `id("education.cccp.build.quality")` dans le bloc `plugins {}` (sans
+  version, classpath settings `0.0.57`). Aucun autre changement.
+| `review-plugin/src/main/kotlin/review/ReviewExtension.kt`
+| Explicit API strict : `public abstract class ReviewExtension`, propriétés
+  `prNumber`, `repo`, `llmModel` en `public val …: Property<…>` (type explicite,
+  import `org.gradle.api.provider.Property`).
+| `review-plugin/src/main/kotlin/review/ReviewPlugin.kt`
+| Explicit API strict : `public class ReviewPlugin` ; override conservé.
+| `review-plugin/src/main/kotlin/review/ReviewTask.kt`
+| Explicit API strict : `public abstract class ReviewTask`,
+  `public abstract val extension: Property<ReviewExtension>`,
+  `public fun reviewPr()`.
+| `review-plugin/api/review-plugin.api`
+| Dump ABI généré (`updateKotlinAbi`) et commité (3 types publics).
+| `review-plugin/gradle.lockfile` + `review-plugin/settings-gradle.lockfile`
+| Verrous générés (`dependencies --write-locks`) et commités (113 entrées +
+  catalogue `ws` `0.0.268`).
+|===
+
+== Explicit API — corrections (11 erreurs initiales)
+
+* `compileKotlin` a signalé 11 erreurs `NO_EXPLICIT_VISIBILITY_IN_API_MODE` /
+  type de retour manquant : 3 classes publiques + 3 propriétés publiques
+  (`ReviewExtension`) + 1 propriété + 1 méthode (`ReviewTask`).
+* Corrigées par ajout de `public` et types explicites (`Property<Int>`,
+  `Property<String>`, `Property<ReviewExtension>`), comportement identique.
+
+== Warnings-as-errors
+
+`allWarningsAsErrors = true` appliqué à toutes les compilations Kotlin.
+Aucun warning de compilation dans `main` ; `test` et `functionalTest` sont
+`NO-SOURCE` (aucun source set de test dans ce borough). Zéro `@Suppress`.
+
+== Vérifications locales (Local = Build, aucun test local)
+
+[source,shell]
+----
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin
+./gradlew validatePlugins
+./gradlew checkKotlinAbi
+./gradlew tasks --all | grep -i ktlint
+----
+
+* `compileKotlin` : VERT (explicit API strict + warnings-as-errors).
+* `compileTestKotlin` / `compileFunctionalTestKotlin` : `NO-SOURCE`.
+* `validatePlugins` : VERT.
+* `checkKotlinAbi` : VERT (`api/review-plugin.api` à jour).
+* `ktlintCheck` : tâche **absente** (convention `education.cccp.build.lint`
+  non appliquée) — sans objet.
+* Aucun `test`/`check`/`build` local, aucune publication, aucun tag, aucun bump.
+* Zéro secret.
+
+== CI
+
+Aucun workflow `.github/workflows` dans le dépôt (vérifié racine et
+`review-plugin/`) : aucune CI manuelle déclenchable.
+
+== Clôture
+
+* **Surface consommateur modifiée ? non** (coordonnées `education.cccp.review`
+  inchangées, version `0.0.1-SNAPSHOT` inchangée, aucune publication).
+* Rapport, `PROMPT_REPRISE.adoc`, `.agents/INDEX.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`, `.agents/TEST_COVERAGE_ANALYSIS.adoc`,
+  archive mensuelle, `BACKLOG.adoc`, cadrage synchronisés.
+* Commit conventionnel + push `origin main`.
