@@ -2,9 +2,11 @@ package review
 
 import org.gradle.api.DefaultTask
 import org.gradle.api.provider.Property
+import org.gradle.work.DisableCachingByDefault
 import org.gradle.api.tasks.Input
 import org.gradle.api.tasks.TaskAction
 
+@DisableCachingByDefault(because = "AI review is a metered, side-effecting operation (Économie d'Encre)")
 abstract class ReviewTask : DefaultTask() {
 
     @get:Input
