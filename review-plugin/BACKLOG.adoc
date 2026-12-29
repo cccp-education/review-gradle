@@ -3,7 +3,7 @@
 
 _Date création_ : 2026-06-01
 _Version_ : 0.1.0-SNAPSHOT
-_Dernière mise à jour_ : 2026-11-15 (session 004 — GBL-014-5 / GBL-014-4)
+_Dernière mise à jour_ : 2026-12-29 (session 007 — CNV-21-5)
 
 '''
 == Vision Produit
@@ -95,8 +95,8 @@ CI n/a. Rapport `.agents/sessions/002-cnv-17-jitpack-channel.adoc`.
 session 005. Rapport
 `.agents/sessions/004-gbl-014-5-channel-conditional-settings.adoc`.
 
-== 🟡 CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` (planifié 2026-12-29)
+== ✅ CNV-21-5 — Adoption conventions `0.0.57` + settings plugin `build.workspace` (TERMINÉ, session 007)
 
 * Cadré : `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`.
-* Périmètre : `review-plugin` — settings plugin `education.cccp.build.workspace` 0.0.57, catalogue/BOM `0.0.268`, ids conventions sans version, gardes alignées, clôture session.
+* Livré (S-007) : settings plugin `education.cccp.build.workspace` 0.0.57 (catalogue `0.0.268`), ids conventions sans version, `ReviewTask` `@DisableCachingByDefault`, `compileKotlin` + `validatePlugins` VERTS ; aucune garde locale à adapter.
 * Priorité : P1 (généralisation CNV-21-4 ; vague 2 après les 10 boroughs CNV-21-2).

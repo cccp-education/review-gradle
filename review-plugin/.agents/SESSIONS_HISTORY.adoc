@@ -56,3 +56,15 @@ Workspace Gradle 9.9.4 (wrapper + conventions 0.0.29), dépendances sûres align
 `.agents/SESSIONS_HISTORY.adoc` réparé (structure AsciiDoc), chargement
 **0 ERROR / 0 WARNING**. Aucun code/test/build. Commit `624ee29`.
 Rapport `.agents/sessions/006-hygiene-asciidoc.adoc`.
+
+== Session 007 — CNV-21-5 : conventions 0.0.57 + settings plugin `build.workspace` — 2026-12-29
+
+`settings.gradle.kts` migré sur le settings plugin `education.cccp.build.workspace`
+`0.0.57` (catalogue workspace `0.0.268`, `nmcpSettings` tolérant conservé,
+`workspaceConventions` en données) ; canal/shim/DRM/`rootProject.name` supprimés.
+`build.gradle.kts` : plugins `education.cccp.build.*` sans version (classpath
+settings), `libs.plugins.review` et version dérivée conservés. `ReviewTask` :
+`@DisableCachingByDefault` (validation Gradle 9.9.4). Local = Build :
+`compileKotlin` + `validatePlugins` VERTS ; aucun test local, aucune publication.
+Aucun workflow CI dans le dépôt. Surface consommateur modifiée ? non. Rapport
+`.agents/sessions/007-cnv-21-5-conventions-0-0-57.adoc`.

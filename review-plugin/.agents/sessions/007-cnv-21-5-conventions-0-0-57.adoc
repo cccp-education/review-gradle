@@ -1,0 +1,71 @@
+= Session 007 — CNV-21-5 : adoption conventions 0.0.57 + settings plugin `education.cccp.build.workspace`
+:session: 007
+:date: 2026-12-29
+:type: build / adoption cross-borough (CNV-21-5)
+:statut: TERMINÉE
+
+== Mission
+
+Migrer `review-plugin/settings.gradle.kts` vers le settings plugin
+`education.cccp.build.workspace` `0.0.57` (catalogue/BOM workspace `0.0.268`) et
+déclarer les plugins conventions `education.cccp.build.*` sans version
+(classpath settings). Cadrage : `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`.
+
+== Changements
+
+[cols="2,3", options="header"]
+|===
+| Fichier | Changement
+| `review-plugin/settings.gradle.kts`
+| Réécrit sur le patron CNV-21-4 : bootstrap `pluginManagement` (mavenLocal,
+  mavenCentral, gradlePluginPortal), plugins `foojay-resolver-convention 1.0.0`
+  + `nmcp.settings 1.5.0` + `education.cccp.build.workspace 0.0.57`, bloc
+  `nmcpSettings` tolérant conservé (creds `?: ""`), bloc `workspaceConventions {
+  catalogVersion = "0.0.268"; jitpackCatalogVersion = "0.0.136";
+  jitpackConventionsVersion = "0.0.19"; projectName = "review-plugin" }`.
+  Supprimés : canal `-Pchannel`, dépôts DRM, shim `useModule`, `rootProject.name`
+  (délégués au settings plugin).
+| `review-plugin/build.gradle.kts`
+| Plugins conventions `education.cccp.build.{gradle-plugin,publishing,functional-test,cucumber}`
+  déclarés **sans version** (classpath settings). `libs.plugins.review` et
+  `version = libs.plugins.review.get().version` conservés tels quels.
+| `review-plugin/src/main/kotlin/review/ReviewTask.kt`
+| Ajout `@DisableCachingByDefault(because = "AI review is a metered, side-effecting
+  operation (Économie d'Encre)")` — requis par `validatePlugins` (Gradle 9.9.4),
+  corrige un échec préexistant du stub. Aucune surface consommateur changée.
+|===
+
+== Gardes locales
+
+Aucune garde locale ne lit le texte de `settings.gradle.kts` (recherche
+`settings.gradle|workspace-catalog|useModule|jitpack` sur `.kt`/`.kts`/`.toml`/`.yml`
+hors `build/` : zéro occurrence dans les tests). Aucune adaptation requise.
+
+== Vérifications locales (Local = Build, aucun test local)
+
+[source,shell]
+----
+./gradlew compileKotlin compileTestKotlin compileFunctionalTestKotlin validatePlugins
+----
+
+`BUILD SUCCESSFUL` — `compileKotlin` exécuté, `compileTestKotlin` /
+`compileFunctionalTestKotlin` `NO-SOURCE`, `validatePlugins` VERT.
+
+* `ktlintCheck` : tâche **absente** (le plugin `education.cccp.build.lint` n'est
+  pas appliqué dans ce borough, comme avant la migration) — sans objet.
+* Aucun `test`/`check`/`build` local, aucune publication, aucun tag, aucun bump.
+* Zéro secret.
+
+== CI
+
+Aucun workflow `.github/workflows/{test,ci}.yml` dans le dépôt (ni racine ni
+`review-plugin/`) : aucun `gh workflow run` déclenchable.
+
+== Clôture
+
+* **Surface consommateur modifiée ? non** (settings/build internes + annotation
+  de tâche stub ; coordonnées `education.cccp.review` inchangées).
+* Rapport, `PROMPT_REPRISE.adoc`, `.agents/INDEX.adoc`,
+  `.agents/SESSIONS_HISTORY.adoc`, archive mensuelle, `BACKLOG.adoc`, cadrage
+  synchronisés.
+* Commit conventionnel + push `origin main`.
