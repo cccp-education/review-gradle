@@ -118,3 +118,9 @@ session 005. Rapport
   `gradle.lockfile` (BOM `0.0.278`) ; gates statiques +
   `verifyCentralPortalCentralized` VERTS ; aucun workflow CI ; surface
   consommateur **non**. Rapport `.agents/sessions/009-nmcp-centralized-rollout.adoc`.
+
+== PINS-BOM-5 (S-010, 2026-12-30) — adoption `verifyWorkspaceBomPin` + re-pin 0.0.279
+
+* `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, locks rafraîchis.
+* Plateforme ajoutée `compileOnly`/`testImplementation` (aucune plateforme auparavant).
+* `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag.

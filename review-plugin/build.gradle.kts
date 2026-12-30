@@ -1,3 +1,5 @@
+import build.workspace.WorkspaceCatalogCoordinates
+
 plugins {
     id("education.cccp.build.gradle-plugin")
     id("education.cccp.build.publishing")
@@ -9,7 +11,17 @@ plugins {
 group = "education.cccp"
 version = libs.plugins.review.get().version
 
+// PINS-BOM-5 — channel-aware workspace-bom platform derived from the `ws` catalogue.
+val workspaceBomPlatform: String =
+    WorkspaceCatalogCoordinates.workspaceBomNotation(
+        providers.gradleProperty("channel").getOrElse("central"),
+        ws.versions.workspace.bom.get(),
+    )
+
 dependencies {
+    compileOnly(platform(workspaceBomPlatform))
+    testImplementation(platform(workspaceBomPlatform))
+
     implementation(kotlin("stdlib-jdk8"))
 
     // Tests unitaires
