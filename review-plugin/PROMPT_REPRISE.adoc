@@ -1,9 +1,22 @@
-= PROMPT_REPRISE — review-gradle (Baltimore) — Session 008 (close) — CNV-21-4
-:session: 8
-:date: 2026-12-29
-:etat: Convention `quality` adoptée (explicit API, ABI, locking). TERMINÉE
-:epic_actif: CNV-21-4 (convention qualité figée — conventions 0.0.57)
-:epic_suivant: RVW-2 (reviewPr) — session 009
+= PROMPT_REPRISE — review-gradle (Baltimore) — Session 009 (close) — CNV-25
+:session: 9
+:date: 2026-12-30
+:etat: CNV-25 : Central Portal / nmcp centralisé (conventions 0.0.61). TERMINÉE
+:epic_actif: CNV-25 (rollout centralisation nmcp)
+:epic_suivant: RVW-2 (reviewPr) — session 010
+
+== Session 009 terminée — CNV-25
+
+* `settings.gradle.kts` : retrait plugin `com.gradleup.nmcp.settings`, `globalProps`,
+  `nmcpSettings` ; bump `education.cccp.build.workspace` `0.0.57 → 0.0.61` ;
+  `workspaceConventions` conservé (catalogue `0.0.268`, JitPack inchangé).
+* `gradle.lockfile` réaligné : BOM `workspace-bom:0.0.278` sur les classpaths de test.
+* Gates : `compileKotlin` + `validatePlugins` + `checkKotlinAbi` VERTS
+  (`compileTestKotlin`/`compileFunctionalTestKotlin` NO-SOURCE ; `ktlintCheck`
+  absent) ; `verifyCentralPortalCentralized` → `CENTRAL PORTAL CENTRALIZATION OK: 1 settings file(s) analyzed`.
+* Aucun workflow CI → pas de CI manuelle. Aucun bump, aucune publication, aucun tag.
+  Surface consommateur : **non**.
+* Rapport : `.agents/sessions/009-nmcp-centralized-rollout.adoc`.
 
 == Session 008 terminée — CNV-21-4
 

@@ -79,3 +79,15 @@ explicit API corrigées (`public` + types explicites) dans `src/main/kotlin`.
 Local = Build : `compileKotlin` + `checkKotlinAbi` + `validatePlugins` VERTS ;
 aucun test local, aucune publication, aucun workflow CI. Surface consommateur
 modifiée ? non. Rapport `.agents/sessions/008-cnv-21-4-quality-adoption.adoc`.
+
+== Session 009 — CNV-25 : Central Portal / nmcp centralisé — 2026-12-30
+
+`settings.gradle.kts` : retrait plugin `com.gradleup.nmcp.settings`, `globalProps`,
+`nmcpSettings` ; bump `education.cccp.build.workspace` `0.0.57 → 0.0.61` ;
+`workspaceConventions` conservé (catalogue `0.0.268`, JitPack inchangé).
+`gradle.lockfile` réaligné (BOM `0.0.278` sur `functionalTest*`/`test*`).
+Local = Build : `compileKotlin` + `validatePlugins` + `checkKotlinAbi` +
+`verifyCentralPortalCentralized` VERTS (`compileTestKotlin`/
+`compileFunctionalTestKotlin` NO-SOURCE ; `ktlintCheck` absent). Aucun workflow
+CI. Aucun bump/publication/tag ; surface consommateur **non**. Rapport
+`.agents/sessions/009-nmcp-centralized-rollout.adoc`.

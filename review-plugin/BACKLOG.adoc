@@ -110,3 +110,11 @@ session 005. Rapport
 * Cadré : `.agents/CADRAGE_CNV_21_5_ADOPTION_CONVENTIONS_0_0_57.adoc`.
 * Livré (S-007) : settings plugin `education.cccp.build.workspace` 0.0.57 (catalogue `0.0.268`), ids conventions sans version, `ReviewTask` `@DisableCachingByDefault`, `compileKotlin` + `validatePlugins` VERTS ; aucune garde locale à adapter.
 * Priorité : P1 (généralisation CNV-21-4 ; vague 2 après les 10 boroughs CNV-21-2).
+
+== ✅ CNV-25 — Central Portal / nmcp centralisé (TERMINÉ, session 009)
+
+* `settings.gradle.kts` sans plugin nmcp/`globalProps`/`nmcpSettings` ;
+  `build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions` conservé ;
+  `gradle.lockfile` (BOM `0.0.278`) ; gates statiques +
+  `verifyCentralPortalCentralized` VERTS ; aucun workflow CI ; surface
+  consommateur **non**. Rapport `.agents/sessions/009-nmcp-centralized-rollout.adoc`.

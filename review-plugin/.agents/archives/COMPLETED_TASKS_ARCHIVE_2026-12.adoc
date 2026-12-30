@@ -14,3 +14,8 @@
 * `id("education.cccp.build.quality")` (conventions 0.0.57) : warnings-as-errors, explicit API strict, ABI, locking.
 * 11 erreurs explicit API corrigées (`public` + types explicites) ; `api/review-plugin.api`, `gradle.lockfile`, `settings-gradle.lockfile` commités.
 * Local = Build : `compileKotlin` + `checkKotlinAbi` + `validatePlugins` VERTS. Rapport `review-gradle/review-plugin/.agents/sessions/008-cnv-21-4-quality-adoption.adoc`.
+
+== Session 009 — 2026-12-30 — CNV-25 : Central Portal / nmcp centralisé
+
+* `settings.gradle.kts` : retrait plugin nmcp/`globalProps`/`nmcpSettings`, bump `build.workspace` `0.0.57 → 0.0.61` ; `workspaceConventions` conservé.
+* `gradle.lockfile` (BOM `0.0.278`) ; gates statiques + `verifyCentralPortalCentralized` VERTS ; aucun workflow CI ; surface consommateur **non**. Rapport `.agents/sessions/009-nmcp-centralized-rollout.adoc`.
