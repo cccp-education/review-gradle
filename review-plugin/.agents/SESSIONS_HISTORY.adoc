@@ -7,7 +7,17 @@
 | 002 | 2026-11-14 | publication | CNV-17 — JitPack canal unique (shim conventions `0.0.17`, SNAPSHOT non releaseable) | ✅ TERMINÉ
 | 004 | 2026-11-15 | build | GBL-014-5 / GBL-014-4 — settings conditionnels `-Pchannel` + shim conventions `0.0.19` (aucun code) | ✅ TERMINÉ
 | 008 | 2026-12-29 | build | CNV-21-4 — convention `quality` (explicit API, ABI, locking) | ✅ TERMINÉ
+| 011 | 2026-12-31 | build | Rollout workspace catalogue 0.0.281 + conventions workspace `0.0.62` (locks, gardes, compiles) | ✅ TERMINÉ
 |===
+
+== Session 011 — Rollout workspace catalogue 0.0.281 + conventions workspace 0.0.62 — 2026-12-31
+
+`settings.gradle.kts` : settings plugin `education.cccp.build.workspace` `0.0.61 → 0.0.62`,
+`catalogVersion` `0.0.279 → 0.0.281`. Locks rafraîchis (`workspace-bom` `0.279 → 0.281`).
+Gardes `verifyWorkspaceBomPin` / `verifyCentralPortalCentralized` /
+`verifyNoGuardDuplication` vertes ; `compileKotlin` / `compileTestKotlin` VERT.
+Aucun workflow CI (gates locales), aucun bump/publication/tag/test local ;
+surface consommateur **non**. Rapport `.agents/sessions/011-rollout-bom-0.0.281.adoc`.
 
 == Session 002 — CNV-17 : JitPack canal unique — 2026-11-14
 

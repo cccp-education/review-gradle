@@ -1,5 +1,19 @@
 
 
+= PROMPT_REPRISE — review-plugin
+
+:session: 012
+:date: 2026-12-31
+:etat: ✅ S-011 — rollout catalogue 0.0.281 + conventions workspace 0.0.62 TERMINÉE ; session suivante 012
+:epic_actif: —
+:epic_suivant: RVW-2 (reviewPr) — session 012
+
+== Session 011 (TERMINÉE) — Rollout catalogue 0.0.281 + conventions workspace 0.0.62 (2026-12-31)
+
+* `settings.gradle.kts` : `education.cccp.build.workspace` `0.0.61 → 0.0.62`, `catalogVersion` `0.0.279 → 0.0.281`.
+* Locks rafraîchis (`workspace-bom` `0.279 → 0.281`) ; gardes `verifyWorkspaceBomPin` / `verifyCentralPortalCentralized` / `verifyNoGuardDuplication` vertes ; `compileKotlin` / `compileTestKotlin` VERT.
+* Aucun workflow CI sur ce dépôt (gates locales) ; aucun bump/publication/tag/test local ; surface consommateur **non**. Rapport `.agents/sessions/011-rollout-bom-0.0.281.adoc`.
+
 == Session 010 — PINS-BOM-5 : adoption verifyWorkspaceBomPin + re-pin 0.0.279 (2026-12-30)
 
 * `catalogVersion` → `0.0.279` ; plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)` ; locks rafraîchis ; Plateforme ajoutée `compileOnly`/`testImplementation` (aucune plateforme auparavant).

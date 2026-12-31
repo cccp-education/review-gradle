@@ -124,3 +124,8 @@ session 005. Rapport
 * `catalogVersion` → `0.0.279`, plateforme BOM via `WorkspaceCatalogCoordinates.workspaceBomNotation(...)`, locks rafraîchis.
 * Plateforme ajoutée `compileOnly`/`testImplementation` (aucune plateforme auparavant).
 * `verifyWorkspaceBomPin` → `WORKSPACE BOM PIN OK: expected '0.0.279'` ; `compileKotlin compileTestKotlin` VERTS ; aucun bump/publication/tag.
+
+== ✅ Rollout workspace catalogue 0.0.281 + conventions workspace 0.0.62 (TERMINÉ session 011 — 2026-12-31)
+
+* `settings.gradle.kts` : `education.cccp.build.workspace` `0.0.61 → 0.0.62`, `catalogVersion` `0.0.279 → 0.0.281` ; locks rafraîchis (`workspace-bom` `0.279 → 0.281`).
+* Gardes `verifyWorkspaceBomPin`/`verifyCentralPortalCentralized`/`verifyNoGuardDuplication` vertes ; `compileKotlin`/`compileTestKotlin` VERT ; aucun workflow CI (gates locales), aucun bump/publication/tag/test local ; surface consommateur **non**. Rapport `.agents/sessions/011-rollout-bom-0.0.281.adoc`.
